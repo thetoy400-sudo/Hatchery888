@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ฟอร์มแจ้งซ่อมสร้างโรงฟัก</title>
+  <style>
+    body {
+      font-family: "Prompt", sans-serif;
+      background-color: #fff;
+      color: #333;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+
+    .container {
+      background: #fff;
+      border: 2px solid #d32f2f;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      width: 90%;
+      max-width: 500px;
+      margin: 40px auto;
+      padding: 20px 25px;
+    }
+
+    h2 {
+      text-align: center;
+      background-color: #d32f2f;
+      color: white;
+      padding: 15px;
+      border-radius: 12px;
+      font-size: 1.4em;
+      margin-top: 0;
+    }
+
+    label {
+      font-weight: bold;
+      color: #d32f2f;
+      margin-top: 15px;
+      display: block;
+    }
+
+    select, input[type="text"], textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1em;
+      resize: vertical;
+    }
+
+    button {
+      width: 100%;
+      background-color: #d32f2f;
+      color: white;
+      border: none;
+      padding: 12px;
+      margin-top: 20px;
+      font-size: 1.1em;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #b71c1c;
+    }
+
+    .success-message {
+      display: none;
+      text-align: center;
+      color: green;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>ฟอร์มแจ้งซ่อมสร้างโรงฟัก</h2>
+
+    <form id="repairForm" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSd-sF00UxMkfQn6rO0ZWTvwCR7m6WLjZPJmAl7tLgQk4P1ANA/formResponse">
+      
+      <label for="tagType">ประเภท Tag</label>
+      <select id="tagType" name="entry.153804708" required>
+        <option value="">-- กรุณาเลือก --</option>
+        <option value="แจ้งซ่อม/เบรคดาวน์">แจ้งซ่อม/เบรคดาวน์</option>
+        <option value="แจ้งสร้าง">แจ้งสร้าง</option>
+      </select>
+
+      <label for="location">สถานที่</label>
+      <input type="text" id="location" name="entry.1962207688" required>
+
+      <label for="problem">อาการปัญหา</label>
+      <textarea id="problem" name="entry.1464703920" rows="2" required></textarea>
+
+      <label for="cause">สาเหตุของปัญหา</label>
+      <textarea id="cause" name="entry.1908443393" rows="2"></textarea>
+
+      <label for="solution">การแก้ไข</label>
+      <textarea id="solution" name="entry.613158756" rows="2"></textarea>
+
+      <label for="person">ผู้แก้ไข</label>
+      <input type="text" id="person" name="entry.2106573048" required>
+
+      <button type="submit">ส่งข้อมูล</button>
+    </form>
+
+    <div class="success-message" id="successMessage">
+      ✅ ส่งข้อมูลเรียบร้อยแล้ว ขอบคุณครับ
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('repairForm');
+    const successMsg = document.getElementById('successMessage');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        mode: 'no-cors'
+      }).then(() => {
+        form.reset();
+        successMsg.style.display = 'block';
+        setTimeout(() => {
+          successMsg.style.display = 'none';
+        }, 4000);
+      }).catch((error) => {
+        alert("เกิดข้อผิดพลาดในการส่งข้อมูล");
+        console.error(error);
+      });
+    });
+  </script>
+
+</body>
+</html>
